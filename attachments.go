@@ -23,8 +23,6 @@ func (client bookStackClient) UploadAttachment(pageID int, name string, path str
 	}
 	defer fd.Close()
 
-	// TODO check for existing attachment by hash
-
 	fileName := filepath.Base(fd.Name())
 
 	var buf bytes.Buffer
@@ -83,8 +81,6 @@ func (client bookStackClient) UploadImage(pageID int, name string, path string) 
 		return nil, fmt.Errorf("open file '%s': %w", path, err)
 	}
 	defer fd.Close()
-
-	// TODO check for existing attachment by hash
 
 	fileName := filepath.Base(fd.Name())
 

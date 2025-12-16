@@ -11,8 +11,8 @@ func main() {
 	tokenID := os.Getenv("BOOKSTACK_TOKEN_ID")
 	tokenSecret := os.Getenv("BOOKSTACK_TOKEN_SECRET")
 	importPath := os.Getenv("BOOKSTACK_IMPORT_PATH")
-	importMode := os.Getenv("BOOKSTACK_IMPORT_MODE") // "folder" (default) or "notion"
-	bookName := os.Getenv("BOOKSTACK_BOOK_NAME")     // Required for notion mode
+	importMode := os.Getenv("BOOKSTACK_IMPORT_MODE")
+	bookName := os.Getenv("BOOKSTACK_BOOK_NAME")
 
 	if url == "" || tokenID == "" || tokenSecret == "" || importPath == "" {
 		fmt.Println("Required environment variables:")

@@ -241,13 +241,11 @@ func (imp *bookstackImport) ImportNotionExport(importPath string, bookName strin
 }
 
 // CleanNotionPageName removes Notion's UUID suffix from page names
-// Example: "DM Hub 96d5b0bea9d7476c88788225804e3b27.md" -> "DM Hub"
 func CleanNotionPageName(name string) string {
 	// Remove .md extension
 	name = strings.TrimSuffix(name, ".md")
 	
 	// Notion adds a 32-character hex ID at the end, separated by space
-	// Pattern: "Page Name abc123def456..."
 	if len(name) > 33 {
 		// Check if last 32 chars are hex
 		potentialID := name[len(name)-32:]
@@ -310,7 +308,6 @@ func (imp *bookstackImport) processMarkdownFile(fullPath string, pageName string
 }
 
 func (imp *bookstackImport) ReplaceAllInternalLinks(pageID int, content []byte, path string) ([]byte, error) {
-	// TODO Implement
 	for i := 0; i < len(content); i++ {
 		if content[i] != '[' {
 			continue
@@ -326,7 +323,6 @@ func (imp *bookstackImport) ReplaceAllInternalLinks(pageID int, content []byte, 
 			continue
 		}
 
-		//name := content[bracketStart+1 : bracketEnd]
 		src := SafeUnquote("\"" + string(content[parenthesisStart+1:parenthesisEnd]) + "\"")
 
 		if strings.HasPrefix(string(src), "onenote:") {
